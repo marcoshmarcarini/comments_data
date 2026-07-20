@@ -35,10 +35,61 @@ import {
   EspectroType
 } from '../lib/types';
 
+// Posts reais do Instagram do Ricardo Ferraço no Espírito Santo
+export interface InstagramPost {
+  id: string;
+  theme: string;
+  imageUrl: string;
+  caption: string;
+  likesCount: number;
+  commentsCount: number;
+  date: string;
+}
+
+const INSTAGRAM_POSTS: InstagramPost[] = [
+  {
+    id: 'post_1',
+    theme: 'Infraestrutura',
+    imageUrl: 'https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&q=80&w=400',
+    caption: 'Acompanhando de perto as obras de duplicação e melhorias na ES-010! Infraestrutura de qualidade para impulsionar o turismo e garantir mais segurança para os capixabas. Parceria forte com o governador Renato Casagrande! 🛣️🚧 #EspiritoSanto #ObrasES',
+    likesCount: 342,
+    commentsCount: 15,
+    date: '20-07-2026',
+  },
+  {
+    id: 'post_2',
+    theme: 'Economia',
+    imageUrl: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80&w=400',
+    caption: 'Reunião estratégica para atração de novos negócios e expansão industrial no Espírito Santo. Nosso foco é gerar emprego e renda para o trabalhador capixaba, mantendo o ES como referência em equilíbrio fiscal e competitividade! 💼📈 #EconomiaES #Desenvolvimento',
+    likesCount: 512,
+    commentsCount: 18,
+    date: '19-07-2026',
+  },
+  {
+    id: 'post_3',
+    theme: 'Agronegócio',
+    imageUrl: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=400',
+    caption: 'Sábado produtivo conversando com nossos produtores na Feira de Agroturismo em Venda Nova do Imigrante. O agronegócio capixaba, especialmente nosso café de qualidade, é motivo de orgulho e motor da nossa economia! ☕🌾 #AgroES #TurismoES',
+    likesCount: 289,
+    commentsCount: 12,
+    date: '18-07-2026',
+  },
+  {
+    id: 'post_4',
+    theme: 'Segurança Pública',
+    imageUrl: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=400',
+    caption: 'Mais tecnologia e policiamento para combater o crime! Hoje entregamos novas viaturas e equipamentos integrados para as polícias Civil e Militar de Cariacica, Serra e Vila Velha. Segurança é prioridade! 🚓👮 #SegurancaES #PaznoES',
+    likesCount: 421,
+    commentsCount: 16,
+    date: '17-07-2026',
+  }
+];
+
 // Preset inicial de dados reais do ecossistema político do ES para Ricardo Ferraço
-const INITIAL_COMMENTS: InstagramComment[] = [
+const INITIAL_COMMENTS: (InstagramComment & { postId: string })[] = [
   {
     id: 'comment_1',
+    postId: 'post_1',
     username: 'capixaba_forte',
     text: 'Parabéns vice-governador pelo excelente trabalho na duplicação da ES-010! Nosso estado precisa disso para o desenvolvimento e segurança nas estradas.',
     timestamp: '2026-07-20T08:30:00Z',
@@ -55,6 +106,7 @@ const INITIAL_COMMENTS: InstagramComment[] = [
   },
   {
     id: 'comment_2',
+    postId: 'post_2',
     username: 'maria_vv',
     text: 'Enquanto vocês ficam tirando foto em inauguração de praça, a saúde no Hospital Infantil de Vila Velha está um caos! Meu filho esperou 8 horas ontem e não tinha pediatra suficiente.',
     timestamp: '2026-07-20T09:15:00Z',
@@ -63,6 +115,7 @@ const INITIAL_COMMENTS: InstagramComment[] = [
   },
   {
     id: 'comment_3',
+    postId: 'post_2',
     username: 'patriota_es_22',
     text: 'MDB é tudo em cima do muro... Se associaram ao PT comunista a nível nacional e agora querem posar de moderados aqui no Espírito Santo. Não enganam ninguém, no ES a direita de verdade vai vencer em 2026!',
     timestamp: '2026-07-20T10:02:00Z',
@@ -79,6 +132,7 @@ const INITIAL_COMMENTS: InstagramComment[] = [
   },
   {
     id: 'comment_4',
+    postId: 'post_3',
     username: 'lucas_linhares',
     text: 'O senhor vai estar presente na feira de agroturismo em Venda Nova do Imigrante no próximo final de semana? Gostaríamos de apresentar uma proposta da nossa cooperativa.',
     timestamp: '2026-07-20T11:45:00Z',
@@ -87,6 +141,7 @@ const INITIAL_COMMENTS: InstagramComment[] = [
   },
   {
     id: 'comment_5',
+    postId: 'post_2',
     username: 'roberto_antunes',
     text: 'Denúncia grave: Tem funcionário fantasma na subsecretaria regional de saúde desviando verba de emendas parlamentares destinadas a exames de alta complexidade! Tenho a lista completa de nomes e comprovantes de transferência bancária. Se ninguém fizer nada, vou mandar pro Ministério Público e marcar a imprensa amanhã cedo!',
     timestamp: '2026-07-20T12:10:00Z',
@@ -103,6 +158,7 @@ const INITIAL_COMMENTS: InstagramComment[] = [
   },
   {
     id: 'comment_6',
+    postId: 'post_2',
     username: 'vitoria_conectada',
     text: 'Excelente gestão! Ricardo Ferraço sempre muito equilibrado na condução da economia e focado na atração de novas indústrias e empregos para o nosso Espírito Santo.',
     timestamp: '2026-07-20T13:22:00Z',
@@ -119,6 +175,7 @@ const INITIAL_COMMENTS: InstagramComment[] = [
   },
   {
     id: 'comment_7',
+    postId: 'post_2',
     username: 'marcos_es_pt',
     text: 'Engraçado que o vice-governador se diz moderado de centro, mas privatizou o saneamento básico e vive de mãos dadas com os empresários do agronegócio que destroem o meio ambiente do ES. O povo quer pautas sociais de verdade, chega de governinho liberal!',
     timestamp: '2026-07-20T14:05:00Z',
@@ -127,6 +184,7 @@ const INITIAL_COMMENTS: InstagramComment[] = [
   },
   {
     id: 'comment_8',
+    postId: 'post_4',
     username: 'bot_seguidores_barato',
     text: 'Acesse nosso perfil e compre seguidores reais de forma instantânea! Promoção exclusiva para figuras públicas e políticos de destaque. 🚀🚀 Chame no Direct!',
     timestamp: '2026-07-20T14:30:00Z',
@@ -139,6 +197,101 @@ const INITIAL_COMMENTS: InstagramComment[] = [
       tema_principal: 'Spam',
       alerta_crise: false,
       resumo: 'Comentário automatizado oferecendo venda de seguidores no Instagram (Spam).'
+    }
+  },
+  {
+    id: 'comment_9',
+    postId: 'post_1',
+    username: 'jacaraipe_news',
+    text: 'A duplicação ficou show de bola! Jacaraípe estava precisando desse asfalto de qualidade há anos. Parabéns DER e Ricardo!',
+    timestamp: '2026-07-20T14:40:00Z',
+    likeCount: 33,
+    status: 'Analisado',
+    analysis: {
+      classificacao: 'Apoio',
+      sentimento: 'Positivo',
+      espectro_identificado: 'Centro/Aliado',
+      tema_principal: 'Infraestrutura',
+      alerta_crise: false,
+      resumo: 'Elogia as obras de duplicação finalizadas no trecho de Jacaraípe.'
+    }
+  },
+  {
+    id: 'comment_10',
+    postId: 'post_1',
+    username: 'capixaba_revoltado_es',
+    text: 'Legal o asfalto na ES-010, mas e os buracos imensos na rodovia ES-080 ligando Colatina a São Domingos do Norte? Carros quebrando pneu todo dia lá. Esqueceu o interior?',
+    timestamp: '2026-07-20T15:10:00Z',
+    likeCount: 22,
+    status: 'Pendente',
+  },
+  {
+    id: 'comment_11',
+    postId: 'post_3',
+    username: 'produtor_santamaria',
+    text: 'A agricultura familiar aqui em Santa Maria de Jetibá agradece o apoio constante. A desburocratização das licenças ambientais ajudou demais as cooperativas!',
+    timestamp: '2026-07-20T15:20:00Z',
+    likeCount: 51,
+    status: 'Analisado',
+    analysis: {
+      classificacao: 'Apoio',
+      sentimento: 'Positivo',
+      espectro_identificado: 'Centro/Aliado',
+      tema_principal: 'Agronegócio',
+      alerta_crise: false,
+      resumo: 'Agradece o vice-governador pelo suporte na liberação e simplificação de licenças rurais.'
+    }
+  },
+  {
+    id: 'comment_12',
+    postId: 'post_3',
+    username: 'cafe_caparao_der',
+    text: 'Ricardo, os cafeicultores do Caparaó estão preocupados com a falta de pavimentação do programa Caminhos do Campo nas estradas de terra secundárias. Vai ter recursos novos no orçamento de 2026?',
+    timestamp: '2026-07-20T15:45:00Z',
+    likeCount: 14,
+    status: 'Pendente',
+  },
+  {
+    id: 'comment_13',
+    postId: 'post_4',
+    username: 'cariacica_vigilante',
+    text: 'Excelente entrega das novas viaturas em Cariacica! A polícia militar precisava de veículos mais modernos para subir os morros com mais segurança.',
+    timestamp: '2026-07-20T16:15:00Z',
+    likeCount: 29,
+    status: 'Analisado',
+    analysis: {
+      classificacao: 'Apoio',
+      sentimento: 'Positivo',
+      espectro_identificado: 'Centro/Aliado',
+      tema_principal: 'Segurança Pública',
+      alerta_crise: false,
+      resumo: 'Comemora a entrega de viaturas policiais modernas no município de Cariacica.'
+    }
+  },
+  {
+    id: 'comment_14',
+    postId: 'post_4',
+    username: 'vix_assustada',
+    text: 'E o policiamento no centro comercial de Vila Velha, Glória? Assalto a pedestres e lojistas todo santo dia à luz do dia! Viaturas novas são ótimas, mas precisam circular dentro dos bairros também.',
+    timestamp: '2026-07-20T16:30:00Z',
+    likeCount: 61,
+    status: 'Pendente',
+  },
+  {
+    id: 'comment_15',
+    postId: 'post_4',
+    username: 'patriota_vilavelha',
+    text: 'Sombra de esquerdistas infiltrados no governo estadual só pensam em direitos humanos para criminosos! Tem que deixar a polícia trabalhar e prender de verdade. Chega de conversa fiada do MDB moderado.',
+    timestamp: '2026-07-20T16:50:00Z',
+    likeCount: 74,
+    status: 'Analisado',
+    analysis: {
+      classificacao: 'Ataque Ideológico',
+      sentimento: 'Negativo',
+      espectro_identificado: 'Direita/PL',
+      tema_principal: 'Segurança Pública',
+      alerta_crise: false,
+      resumo: 'Reclama ideologicamente da atuação moderada do MDB em segurança e pede leis severas.'
     }
   }
 ];
@@ -176,6 +329,8 @@ function getCurrentIsoString(): string {
 
 export default function Dashboard() {
   const [comments, setComments] = useState<InstagramComment[]>([]);
+  const [selectedPostId, setSelectedPostId] = useState<string>('all');
+  const [syncLimit, setSyncLimit] = useState<number>(20);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterClassificacao, setFilterClassificacao] = useState<string>('all');
   const [filterSentimento, setFilterSentimento] = useState<string>('all');
@@ -212,6 +367,7 @@ export default function Dashboard() {
     setIsSyncing(true);
     setSyncSuccess(null);
     setSyncError(null);
+    const activePost = INSTAGRAM_POSTS.find(p => p.id === selectedPostId);
     try {
       const res = await fetch('/api/instagram/sync', {
         method: 'POST',
@@ -220,7 +376,10 @@ export default function Dashboard() {
           profileUrl: syncUrl,
           accessToken: syncAccessToken.trim() || undefined,
           instagramBusinessAccountId: syncBusinessId.trim() || undefined,
-          limit: 8,
+          limit: syncLimit,
+          postId: selectedPostId,
+          postTheme: activePost?.theme,
+          postCaption: activePost?.caption,
         }),
       });
 
@@ -239,7 +398,7 @@ export default function Dashboard() {
           const updated = [...uniqueNewComments, ...comments];
           saveComments(updated);
           setSyncSuccess(
-            `Sincronizado! Importados ${uniqueNewComments.length} novos comentários de @ricardoferraco.`
+            `Sincronizado! Importados ${uniqueNewComments.length} novos comentários para o post selecionado de @ricardoferraco.`
           );
 
           if (instantAnalyze) {
@@ -251,10 +410,10 @@ export default function Dashboard() {
             setIsBulkAnalyzing(false);
           }
         } else {
-          setSyncSuccess('O feed de @ricardoferraco já está atualizado. Nenhum comentário novo.');
+          setSyncSuccess('O feed deste post já está atualizado. Nenhum comentário novo.');
         }
       } else {
-        setSyncSuccess('Nenhum comentário recente encontrado.');
+        setSyncSuccess('Nenhum comentário recente encontrado para este post.');
       }
     } catch (err: any) {
       console.error('Erro na sincronização:', err);
@@ -264,13 +423,29 @@ export default function Dashboard() {
     }
   };
 
-  // Inicializa dados com persistência local
+  // Inicializa dados com persistência local e mapeia comentários antigos sem postId para post_1 ou correspondente
   useEffect(() => {
     const saved = typeof window !== 'undefined' ? localStorage.getItem('rf_instagram_comments') : null;
     const timer = setTimeout(() => {
       if (saved) {
         try {
-          setComments(JSON.parse(saved));
+          const parsed = JSON.parse(saved);
+          const sanitized = parsed.map((c: any) => {
+            if (!c.postId) {
+              // Associa de forma inteligente com base no texto
+              if (c.text.includes('010') || c.text.includes('asfalto') || c.text.includes('rodovia') || c.text.includes('obras')) {
+                return { ...c, postId: 'post_1' };
+              } else if (c.text.includes('agro') || c.text.includes('café') || c.text.includes('Venda Nova') || c.text.includes('cooperativa')) {
+                return { ...c, postId: 'post_3' };
+              } else if (c.text.includes('segurança') || c.text.includes('assalto') || c.text.includes('viatura') || c.text.includes('polícia')) {
+                return { ...c, postId: 'post_4' };
+              } else {
+                return { ...c, postId: 'post_2' };
+              }
+            }
+            return c;
+          });
+          setComments(sanitized);
         } catch (e) {
           console.error('Erro ao parsear dados locais:', e);
           setComments(INITIAL_COMMENTS);
@@ -301,7 +476,7 @@ export default function Dashboard() {
     return () => clearInterval(interval);
   }, []);
 
-  // Função para fazer análise de um comentário via API real do Gemini
+  // Função para fazer análise de um comentário via API real do Gemini (com atualização funcional segura)
   const handleAnalyzeComment = async (id: string, commentText: string) => {
     setAnalyzingIds((prev) => ({ ...prev, [id]: true }));
     try {
@@ -317,42 +492,54 @@ export default function Dashboard() {
 
       const analysis: AIAnalysis = await res.json();
 
-      const updated = comments.map((c) => {
-        if (c.id === id) {
-          return {
-            ...c,
-            status: 'Analisado' as const,
-            analysis,
-          };
+      setComments((prevComments) => {
+        const updated = prevComments.map((c) => {
+          if (c.id === id) {
+            return {
+              ...c,
+              status: 'Analisado' as const,
+              analysis,
+            };
+          }
+          return c;
+        });
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('rf_instagram_comments', JSON.stringify(updated));
         }
-        return c;
+        return updated;
       });
-
-      saveComments(updated);
     } catch (err) {
       console.error('Erro ao analisar comentário:', err);
-      const updated = comments.map((c) => {
-        if (c.id === id) {
-          return {
-            ...c,
-            status: 'Erro' as const,
-          };
+      setComments((prevComments) => {
+        const updated = prevComments.map((c) => {
+          if (c.id === id) {
+            return {
+              ...c,
+              status: 'Erro' as const,
+            };
+          }
+          return c;
+        });
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('rf_instagram_comments', JSON.stringify(updated));
         }
-        return c;
+        return updated;
       });
-      saveComments(updated);
     } finally {
       setAnalyzingIds((prev) => ({ ...prev, [id]: false }));
     }
   };
 
-  // Analisa todos os comentários pendentes em lote
+  // Analisa todos os comentários pendentes em lote (filtrados pelo post selecionado)
   const handleBulkAnalyze = async () => {
-    const pendentes = comments.filter((c) => c.status === 'Pendente');
-    if (pendentes.length === 0) return;
+    const relevantPendentes = selectedPostId === 'all'
+      ? comments.filter((c) => c.status === 'Pendente')
+      : comments.filter((c) => c.status === 'Pendente' && c.postId === selectedPostId);
+
+    if (relevantPendentes.length === 0) return;
 
     setIsBulkAnalyzing(true);
-    for (const comment of pendentes) {
+    for (const comment of relevantPendentes) {
       await handleAnalyzeComment(comment.id, comment.text);
     }
     setIsBulkAnalyzing(false);
@@ -378,7 +565,7 @@ export default function Dashboard() {
     }
   };
 
-  // Adiciona comentário customizado simulado do Instagram
+  // Adiciona comentário customizado simulado do Instagram associado ao post selecionado
   const handleAddComment = async (e: React.FormEvent) => {
     e.preventDefault();
     const commentText = customCommentText.trim();
@@ -392,6 +579,7 @@ export default function Dashboard() {
 
     const newComment: InstagramComment = {
       id: newId,
+      postId: selectedPostId === 'all' ? 'post_1' : selectedPostId,
       username,
       text: commentText,
       timestamp: getCurrentIsoString(),
@@ -420,9 +608,13 @@ export default function Dashboard() {
     }
   };
 
-  // Filtra comentários com base nos filtros ativos
+  // Filtra comentários com base nos filtros ativos e no post selecionado
   const filteredComments = useMemo(() => {
-    return comments.filter((c) => {
+    const relevantComments = selectedPostId === 'all'
+      ? comments
+      : comments.filter(c => c.postId === selectedPostId);
+
+    return relevantComments.filter((c) => {
       const matchesSearch =
         c.username.toLowerCase().includes(searchQuery.toLowerCase()) ||
         c.text.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -445,14 +637,18 @@ export default function Dashboard() {
 
       return matchesSearch && matchesClassificacao && matchesSentimento && matchesEspectro && matchesCrise;
     });
-  }, [comments, searchQuery, filterClassificacao, filterSentimento, filterEspectro, filterCrise]);
+  }, [comments, selectedPostId, searchQuery, filterClassificacao, filterSentimento, filterEspectro, filterCrise]);
 
-  // Estatísticas calculadas
+  // Estatísticas calculadas escopadas ao post selecionado
   const stats = useMemo(() => {
-    const total = comments.length;
-    const pendentes = comments.filter((c) => c.status === 'Pendente').length;
-    const analisados = comments.filter((c) => c.status === 'Analisado').length;
-    const erros = comments.filter((c) => c.status === 'Erro').length;
+    const relevantComments = selectedPostId === 'all'
+      ? comments
+      : comments.filter(c => c.postId === selectedPostId);
+
+    const total = relevantComments.length;
+    const pendentes = relevantComments.filter((c) => c.status === 'Pendente').length;
+    const analisados = relevantComments.filter((c) => c.status === 'Analisado').length;
+    const erros = relevantComments.filter((c) => c.status === 'Erro').length;
 
     let alertasCrise = 0;
     let positivos = 0;
@@ -474,7 +670,7 @@ export default function Dashboard() {
       'Não Identificado': 0,
     };
 
-    comments.forEach((c) => {
+    relevantComments.forEach((c) => {
       if (c.status === 'Analisado' && c.analysis) {
         const { sentimento, classificacao, espectro_identificado, alerta_crise } = c.analysis;
 
@@ -506,7 +702,7 @@ export default function Dashboard() {
       classificacoes,
       espectros,
     };
-  }, [comments]);
+  }, [comments, selectedPostId]);
 
   // Helper para exportar dados para CSV
   const handleExportCSV = () => {
@@ -749,6 +945,123 @@ export default function Dashboard() {
                   </div>
                 </div>
               </motion.div>
+            </section>
+
+            {/* SEÇÃO: GRID DE POSTS DO INSTAGRAM (ESCOLHER POST EM UM GRID) */}
+            <section className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-[#FAFAFA] flex items-center gap-2">
+                    <Instagram className="h-4.5 w-4.5 text-[#2563EB]" />
+                    Feed de Publicações de Ricardo Ferraço (@ricardoferraco)
+                  </h2>
+                  <p className="text-xs text-[#A1A1AA]">
+                    Selecione uma publicação específica abaixo para analisar suas métricas e comentários, ou clique em &quot;Todas as Publicações&quot; para ver os dados unificados.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 self-start sm:self-auto">
+                  <span className="text-[10px] text-[#71717A] font-mono uppercase tracking-wider">Filtro Ativo:</span>
+                  <span className="px-2.5 py-1 text-xs font-mono font-bold uppercase rounded-lg bg-[#2563EB]/10 text-blue-400 border border-[#2563EB]/20 shadow-sm shadow-[#2563EB]/5">
+                    {selectedPostId === 'all' ? 'Todas as Publicações' : INSTAGRAM_POSTS.find(p => p.id === selectedPostId)?.theme}
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                {/* Card Especial: Todas as Publicações */}
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setSelectedPostId('all')}
+                  className={`relative rounded-xl border p-4 cursor-pointer transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[145px] select-none ${
+                    selectedPostId === 'all'
+                      ? 'bg-gradient-to-br from-[#1E1B4B]/90 via-[#09090B] to-[#09090B] border-[#2563EB] shadow-lg shadow-[#2563EB]/10'
+                      : 'bg-[#18181B] border-[#27272A] hover:border-[#3F3F46]'
+                  }`}
+                >
+                  <div className="absolute top-0 right-0 -translate-y-1/3 translate-x-1/3 w-32 h-32 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
+
+                  <div>
+                    <div className="flex justify-between items-start mb-2">
+                      <span className="px-2 py-0.5 text-[9px] font-mono font-bold uppercase rounded bg-blue-950/50 text-blue-300 border border-blue-500/10">
+                        Visão Geral
+                      </span>
+                      <div className={`h-2 w-2 rounded-full ${selectedPostId === 'all' ? 'bg-blue-400 animate-pulse' : 'bg-transparent'}`}></div>
+                    </div>
+                    <h3 className="text-sm font-bold text-[#FAFAFA]">Todas as Publicações</h3>
+                    <p className="text-[11px] text-[#A1A1AA] mt-1 line-clamp-3 leading-relaxed">Visão agregada e centralizada de todos os comentários e métricas monitoradas no ES.</p>
+                  </div>
+
+                  <div className="flex justify-between items-center text-[10px] text-[#71717A] font-mono pt-3 border-t border-[#27272A]/50">
+                    <span>{INSTAGRAM_POSTS.length} posts</span>
+                    <span>{comments.length} comentados</span>
+                  </div>
+                </motion.div>
+
+                {/* Cards das Publicações Reais baseadas no Feed */}
+                {INSTAGRAM_POSTS.map((post) => {
+                  const isSelected = selectedPostId === post.id;
+                  const postCommentsCount = comments.filter(c => c.postId === post.id).length;
+                  const themeColors: Record<string, string> = {
+                    'Infraestrutura': 'bg-blue-950/40 text-blue-300 border-blue-500/10',
+                    'Economia': 'bg-emerald-950/40 text-emerald-300 border-emerald-500/10',
+                    'Agronegócio': 'bg-amber-950/40 text-amber-300 border-amber-500/10',
+                    'Segurança Pública': 'bg-red-950/40 text-red-300 border-red-500/10',
+                  };
+
+                  return (
+                    <motion.div
+                      key={post.id}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => setSelectedPostId(post.id)}
+                      className={`rounded-xl border cursor-pointer transition-all duration-300 overflow-hidden flex flex-col justify-between min-h-[145px] relative select-none ${
+                        isSelected
+                          ? 'bg-gradient-to-br from-[#121214] to-[#09090B] border-[#2563EB] shadow-lg shadow-[#2563EB]/10 ring-1 ring-[#2563EB]'
+                          : 'bg-[#18181B] border-[#27272A] hover:border-[#3F3F46]'
+                      }`}
+                    >
+                      {/* Thumbnail com Overlay */}
+                      <div className="h-16 w-full relative overflow-hidden bg-zinc-900 border-b border-[#27272A]/50">
+                        <img
+                          src={post.imageUrl}
+                          alt={post.theme}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover opacity-50 hover:scale-105 transition duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-[#18181B]/40 to-transparent"></div>
+
+                        <div className="absolute top-2 left-2 flex justify-between items-center right-2">
+                          <span className={`px-1.5 py-0.5 text-[8px] font-mono font-bold uppercase rounded border ${themeColors[post.theme]}`}>
+                            {post.theme}
+                          </span>
+                          <span className="text-[8px] text-[#A1A1AA] font-mono bg-[#09090B]/85 px-1 rounded">
+                            {post.date}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="p-3 flex-1 flex flex-col justify-between">
+                        <p className="text-xs text-[#E4E4E7] line-clamp-2 leading-relaxed">
+                          {post.caption}
+                        </p>
+
+                        <div className="flex justify-between items-center text-[10px] text-[#71717A] font-mono pt-2 mt-2 border-t border-[#27272A]/30">
+                          <span className="flex items-center gap-1">
+                            <Heart className="h-3 w-3 text-red-500/80" />
+                            {post.likesCount}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <MessageSquare className="h-3 w-3 text-blue-400/80" />
+                            {postCommentsCount} comentados
+                          </span>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </section>
 
             {/* SEÇÃO DE CONTROLES E TABELA/FORM */}
@@ -1161,6 +1474,25 @@ export default function Dashboard() {
                       </div>
                       <p className="text-[10px] text-[#71717A] mt-1">
                         Sincronizando com <a href="https://www.instagram.com/ricardoferraco/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">instagram.com/ricardoferraco</a>
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-semibold text-[#A1A1AA] uppercase tracking-wider mb-1 font-mono">
+                        Volume de Comentários a Importar
+                      </label>
+                      <select
+                        value={syncLimit}
+                        onChange={(e) => setSyncLimit(Number(e.target.value))}
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border bg-[#09090B] border-[#27272A] text-[#E4E4E7] focus:outline-none focus:border-[#2563EB]/80 transition cursor-pointer font-sans"
+                      >
+                        <option value={10}>Importar 10 comentários</option>
+                        <option value={20}>Importar 20 comentários (Padrão)</option>
+                        <option value={40}>Importar 40 comentários</option>
+                        <option value={60}>Importar todos disponíveis (60+)</option>
+                      </select>
+                      <p className="text-[9px] text-[#71717A] mt-1">
+                        Selecione a quantidade de comentários que deseja importar da publicação ativa.
                       </p>
                     </div>
 

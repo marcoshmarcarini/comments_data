@@ -24,6 +24,7 @@ export interface AIAnalysis {
 
 export interface InstagramComment {
   id: string;
+  postId?: string;
   username: string;
   text: string;
   timestamp: string;
