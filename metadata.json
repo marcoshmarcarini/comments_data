@@ -1,0 +1,6 @@
+{
+  "name": "Curador de Comentários do Instagram",
+  "description": "Painel de análise de sentimento e curadoria política de comentários para o vice-governador Ricardo Ferraço (ES).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
